@@ -65,112 +65,208 @@ const WhatIDo = () => {
       <div className="what-box">
         <SectionHeader
           tag="SERVICES"
-          title="What I do"
+          title="What I Do"
         />
 
         <div className="what-box-in what-cards-grid">
-          {/* Card 1: User research & strategy (Live User Journey & Strategy Canvas) */}
+          {/* Card 1: User research & strategy */}
           <div className="wid-card" key={services[0].id}>
             <div className="wid-card-preview wid-preview-research">
               <div className="wid-preview-glow wid-glow-purple" />
               <svg
-                viewBox="0 0 340 180"
-                className="wid-svg-canvas"
+                viewBox="0 0 280 170"
+                className="wid-svg-canvas wid-canvas-research"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                {/* Background dot grid */}
-                <pattern
-                  id="grid-dots-1"
-                  x="0"
-                  y="0"
-                  width="18"
-                  height="18"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle cx="2" cy="2" r="1" fill="rgba(31, 91, 255, 0.12)" />
-                </pattern>
-                <rect width="100%" height="100%" fill="url(#grid-dots-1)" />
-
-                {/* Vertical Phase Guides */}
-                <line x1="50" y1="42" x2="50" y2="140" stroke="rgba(15, 23, 42, 0.07)" strokeDasharray="3 3" />
-                <line x1="130" y1="42" x2="130" y2="140" stroke="rgba(15, 23, 42, 0.07)" strokeDasharray="3 3" />
-                <line x1="215" y1="42" x2="215" y2="140" stroke="rgba(15, 23, 42, 0.07)" strokeDasharray="3 3" />
-                <line x1="290" y1="42" x2="290" y2="140" stroke="rgba(15, 23, 42, 0.07)" strokeDasharray="3 3" />
-
-                {/* Baseline Axis */}
-                <line x1="26" y1="140" x2="314" y2="140" stroke="rgba(15, 23, 42, 0.12)" strokeDasharray="4 4" />
-
-                {/* Translucent Area Gradient */}
-                <path
-                  d="M 50 120 C 85 120, 105 48, 130 48 C 165 48, 185 118, 215 118 C 248 118, 265 42, 290 42 L 290 140 L 50 140 Z"
-                  fill="url(#journey-area-grad)"
-                  className="wid-curve-area"
-                />
                 <defs>
-                  <linearGradient id="journey-area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#1f5bff" stopOpacity="0.18" />
-                    <stop offset="100%" stopColor="#1f5bff" stopOpacity="0" />
+                  {/* Purple glow wash under peak 1 */}
+                  <linearGradient id="peak1-purple-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#c084fc" stopOpacity="0.32" />
+                    <stop offset="60%" stopColor="#e9d5ff" stopOpacity="0.14" />
+                    <stop offset="100%" stopColor="#f3e8ff" stopOpacity="0" />
                   </linearGradient>
-                  <linearGradient id="journey-spline-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#1f5bff" />
-                    <stop offset="50%" stopColor="#8b5cf6" />
-                    <stop offset="100%" stopColor="#0284c7" />
+
+                  {/* Distinct shaded blue mountain slope under peak 2 */}
+                  <linearGradient id="peak2-blue-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.38" />
+                    <stop offset="50%" stopColor="#93c5fd" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#dbeafe" stopOpacity="0" />
                   </linearGradient>
+
+                  {/* Rich gradient along the main curve */}
+                  <linearGradient id="research-curve-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#a855f7" />
+                    <stop offset="30%" stopColor="#8b5cf6" />
+                    <stop offset="65%" stopColor="#2563eb" />
+                    <stop offset="100%" stopColor="#0ea5e9" />
+                  </linearGradient>
+
+                  {/* Colored glow behind the curve */}
+                  <linearGradient id="curve-ambient-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#c084fc" stopOpacity="0.7" />
+                    <stop offset="50%" stopColor="#818cf8" stopOpacity="0.6" />
+                    <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.8" />
+                  </linearGradient>
+
+                  {/* Filter for diffuse under-line neon glow */}
+                  <filter id="neon-glow" x="-20%" y="-40%" width="140%" height="200%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+                  </filter>
+
+                  {/* Drop shadow for floating tooltips */}
+                  <filter id="tooltip-shadow" x="-20%" y="-20%" width="140%" height="150%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#0f172a" floodOpacity="0.08" />
+                  </filter>
                 </defs>
 
-                {/* Journey Spline Curve */}
+                {/* ── Shaded Mountain 1: Purple Wash Under Peak 1 ── */}
                 <path
-                  d="M 50 120 C 85 120, 105 48, 130 48 C 165 48, 185 118, 215 118 C 248 118, 265 42, 290 42"
-                  stroke="url(#journey-spline-grad)"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  className="wid-spline-path"
+                  d="M 36 114 C 62 114, 86 68, 110 68 C 138 68, 154 104, 174 104 L 174 165 L 36 165 Z"
+                  fill="url(#peak1-purple-grad)"
+                  className="wid-res-area"
                 />
 
-                {/* Traveling Signal Dot */}
-                <circle r="4.5" fill="#0284c7" className="wid-travel-dot">
+                {/* ── Shaded Mountain 2: Blue Sloped Silhouette Under Peak 2 ── */}
+                <path
+                  d="M 174 104 C 194 104, 214 54, 228 48 C 244 54, 258 84, 268 116 L 268 165 L 174 165 Z"
+                  fill="url(#peak2-blue-grad)"
+                  className="wid-res-area-blue"
+                />
+
+                {/* ── Soft Neon Underglow for the Spline ── */}
+                <path
+                  d="M 36 114 C 62 114, 86 68, 110 68 C 138 68, 154 104, 174 104 C 194 104, 214 54, 228 48"
+                  stroke="url(#curve-ambient-glow)"
+                  strokeWidth="11"
+                  strokeLinecap="round"
+                  filter="url(#neon-glow)"
+                  className="wid-res-underglow"
+                />
+
+                {/* ── Main Spline Curve Line ── */}
+                <path
+                  d="M 36 114 C 62 114, 86 68, 110 68 C 138 68, 154 104, 174 104 C 194 104, 214 54, 228 48"
+                  stroke="url(#research-curve-grad)"
+                  strokeWidth="4.8"
+                  strokeLinecap="round"
+                  className="wid-res-path"
+                />
+
+                {/* Traveling Signal Pulse Dot */}
+                <circle r="4" fill="#ffffff" stroke="#2563eb" strokeWidth="2.2" className="wid-res-travel-dot">
                   <animateMotion
-                    path="M 50 120 C 85 120, 105 48, 130 48 C 165 48, 185 118, 215 118 C 248 118, 265 42, 290 42"
-                    dur="4s"
+                    path="M 36 114 C 62 114, 86 68, 110 68 C 138 68, 154 104, 174 104 C 194 104, 214 54, 228 48"
+                    dur="3.6s"
                     repeatCount="indefinite"
                   />
                 </circle>
 
-                {/* Milestone Radar Nodes */}
-                {/* Node 1: Discover */}
-                <circle cx="50" cy="120" r="9" className="wid-node-ring wid-ring-1" />
-                <circle cx="50" cy="120" r="8" fill="#ffffff" stroke="#1f5bff" strokeWidth="2.5" />
-                <circle cx="50" cy="120" r="3.5" fill="#1f5bff" />
+                {/* Node 1: Leftmost */}
+                <g className="wid-res-node wid-res-node-1">
+                  <circle cx="36" cy="114" r="9" className="wid-res-ripple" stroke="#a855f7" />
+                  <circle cx="36" cy="114" r="6.8" fill="#ffffff" stroke="#a855f7" strokeWidth="2.5" />
+                  <circle cx="36" cy="114" r="3" fill="#a855f7" />
+                </g>
 
-                {/* Node 2: Explore */}
-                <circle cx="130" cy="48" r="10" className="wid-node-ring wid-ring-2" />
-                <circle cx="130" cy="48" r="8.5" fill="#ffffff" stroke="#8b5cf6" strokeWidth="2.5" />
-                <circle cx="130" cy="48" r="4" fill="#8b5cf6" />
+                {/* Node 2: Peak 1 (Under Research Badge) */}
+                <g className="wid-res-node wid-res-node-2">
+                  <circle cx="110" cy="68" r="10" className="wid-res-ripple" stroke="#8b5cf6" />
+                  <circle cx="110" cy="68" r="7.2" fill="#ffffff" stroke="#8b5cf6" strokeWidth="2.8" />
+                  <circle cx="110" cy="68" r="3.2" fill="#8b5cf6" />
+                </g>
 
-                {/* Node 3: Decide */}
-                <circle cx="215" cy="118" r="9" className="wid-node-ring wid-ring-3" />
-                <circle cx="215" cy="118" r="8" fill="#ffffff" stroke="#1f5bff" strokeWidth="2.5" />
-                <circle cx="215" cy="118" r="3.5" fill="#1f5bff" />
+                {/* Node 3: Trough */}
+                <g className="wid-res-node wid-res-node-3">
+                  <circle cx="174" cy="104" r="9" className="wid-res-ripple" stroke="#2563eb" />
+                  <circle cx="174" cy="104" r="7" fill="#ffffff" stroke="#2563eb" strokeWidth="2.8" />
+                  <circle cx="174" cy="104" r="3.2" fill="#2563eb" />
+                </g>
 
-                {/* Node 4: Convert */}
-                <circle cx="290" cy="42" r="10" className="wid-node-ring wid-ring-4" />
-                <circle cx="290" cy="42" r="8.5" fill="#ffffff" stroke="#0284c7" strokeWidth="2.5" />
-                <circle cx="290" cy="42" r="4" fill="#0284c7" />
+                {/* Node 5: Highest Peak 2 (Under Insights Badge) */}
+                <g className="wid-res-node wid-res-node-4">
+                  {/* Outer Ambient Halo Ring */}
+                  <circle cx="228" cy="48" r="13" fill="rgba(14, 165, 233, 0.08)" stroke="rgba(14, 165, 233, 0.28)" strokeWidth="1" />
+                  <circle cx="228" cy="48" r="10" className="wid-res-ripple" stroke="#0ea5e9" />
+                  <circle cx="228" cy="48" r="7" fill="#ffffff" stroke="#0284c7" strokeWidth="2.8" />
+                  <circle cx="228" cy="48" r="3.2" fill="#0284c7" />
+                </g>
 
-                {/* Phase Step Labels */}
-                <text x="50" y="156" textAnchor="middle" fill="#475569" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="600">
-                  01 Discover
-                </text>
-                <text x="130" y="156" textAnchor="middle" fill="#475569" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="600">
-                  02 Explore
-                </text>
-                <text x="215" y="156" textAnchor="middle" fill="#475569" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="600">
-                  03 Decide
-                </text>
-                <text x="290" y="156" textAnchor="middle" fill="#475569" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="600">
-                  04 Convert
-                </text>
+                {/* ── Floating Tooltip 1: 👥 Research ── */}
+                <g className="wid-res-tooltip wid-tooltip-research">
+                  {/* Downward Speech Bubble Tail pointing to Node 2 */}
+                  <polygon points="106,54 110,62 114,54" fill="#ffffff" filter="url(#tooltip-shadow)" />
+                  {/* Bubble Pill Body */}
+                  <rect
+                    x="44"
+                    y="24"
+                    width="88"
+                    height="30"
+                    rx="15"
+                    fill="#ffffff"
+                    stroke="rgba(226, 232, 240, 0.9)"
+                    strokeWidth="1"
+                    filter="url(#tooltip-shadow)"
+                  />
+                  {/* Cover tail seam */}
+                  <polygon points="105,53 110,61 115,53" fill="#ffffff" />
+                  {/* 👤 Single User Icon in electric blue */}
+                  <g transform="translate(56, 31)">
+                    <circle cx="7" cy="4.2" r="3.2" fill="#2563eb" />
+                    <path
+                      d="M 1 14.5 C 1 10.6, 3.5 8.6, 7 8.6 C 10.5 8.6, 13 10.6, 13 14.5 Z"
+                      fill="#2563eb"
+                    />
+                  </g>
+                  <text
+                    x="76"
+                    y="43.5"
+                    fill="#0f172a"
+                    fontSize="11.5"
+                    fontFamily="Geist, -apple-system, BlinkMacSystemFont, sans-serif"
+                    fontWeight="700"
+                    letterSpacing="-0.2"
+                  >
+                    Research
+                  </text>
+                </g>
+
+                {/* ── Floating Tooltip 2: 📊 Insights ── */}
+                <g className="wid-res-tooltip wid-tooltip-insights">
+                  {/* Downward Speech Bubble Tail pointing to Node 5 */}
+                  <polygon points="224,38 228,45 232,38" fill="#ffffff" filter="url(#tooltip-shadow)" />
+                  {/* Bubble Pill Body */}
+                  <rect
+                    x="192"
+                    y="10"
+                    width="82"
+                    height="30"
+                    rx="15"
+                    fill="#ffffff"
+                    stroke="rgba(226, 232, 240, 0.9)"
+                    strokeWidth="1"
+                    filter="url(#tooltip-shadow)"
+                  />
+                  {/* Cover tail seam */}
+                  <polygon points="223,37 228,44 233,37" fill="#ffffff" />
+                  {/* 📊 Bar Chart Icon in blue */}
+                  <g transform="translate(202, 17.5)">
+                    <rect x="0" y="7.5" width="2.8" height="6.5" rx="1" fill="#0284c7" />
+                    <rect x="4.5" y="4" width="2.8" height="10" rx="1" fill="#0284c7" />
+                    <rect x="9" y="1" width="2.8" height="13" rx="1" fill="#0284c7" />
+                  </g>
+                  <text
+                    x="220"
+                    y="29.5"
+                    fill="#0f172a"
+                    fontSize="11.5"
+                    fontFamily="Geist, -apple-system, BlinkMacSystemFont, sans-serif"
+                    fontWeight="700"
+                    letterSpacing="-0.2"
+                  >
+                    Insights
+                  </text>
+                </g>
               </svg>
             </div>
 
@@ -377,186 +473,176 @@ const WhatIDo = () => {
             </div>
           </div>
 
-          {/* Card 3: Visual & UI design (Visual Hierarchy, Color Harmony & Typography) */}
+          {/* Card 3: Visual & UI design */}
           <div className="wid-card" key={services[2].id}>
             <div className="wid-card-preview wid-preview-visual">
-              <div className="wid-preview-glow wid-glow-teal" />
+              <div className="wid-preview-glow wid-glow-pink" />
               <svg
                 viewBox="0 0 340 180"
-                className="wid-svg-canvas"
+                className="wid-svg-canvas wid-canvas-visual"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                {/* ── Left Side: Floating Color Harmony Palette ── */}
-                <g className="wid-palette-col">
-                  {/* Palette Swatch 1: Coral Rose */}
-                  <g className="wid-swatch-chip wid-swatch-1">
-                    <rect x="20" y="24" width="68" height="26" rx="13" fill="#ffffff" stroke="rgba(244, 63, 94, 0.3)" strokeWidth="1" filter="drop-shadow(0 2px 5px rgba(15, 23, 42, 0.05))" />
-                    <circle cx="33" cy="37" r="7" fill="#f43f5e" />
-                    <text x="46" y="40" fill="#334155" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="600">
-                      Accent
-                    </text>
+                <defs>
+                  {/* Sunset sky gradient for landscape art */}
+                  <linearGradient id="visual-sky-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#8b5cf6" />
+                    <stop offset="50%" stopColor="#a855f7" />
+                    <stop offset="100%" stopColor="#3b82f6" />
+                  </linearGradient>
+
+                  {/* 3D Blue Sphere gradient */}
+                  <radialGradient id="dot-blue-3d" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stopColor="#60a5fa" />
+                    <stop offset="50%" stopColor="#2563eb" />
+                    <stop offset="100%" stopColor="#1d4ed8" />
+                  </radialGradient>
+
+                  {/* 3D Purple Sphere gradient */}
+                  <radialGradient id="dot-purple-3d" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stopColor="#d8b4fe" />
+                    <stop offset="50%" stopColor="#a855f7" />
+                    <stop offset="100%" stopColor="#7e22ce" />
+                  </radialGradient>
+
+                  {/* 3D Pink Sphere gradient */}
+                  <radialGradient id="dot-pink-3d" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stopColor="#f472b6" />
+                    <stop offset="50%" stopColor="#ec4899" />
+                    <stop offset="100%" stopColor="#be185d" />
+                  </radialGradient>
+
+                  {/* Drop shadows */}
+                  <filter id="v-card-shadow" x="-15%" y="-15%" width="130%" height="135%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="8" floodColor="#0f172a" floodOpacity="0.07" />
+                  </filter>
+                  <filter id="v-chip-shadow" x="-20%" y="-20%" width="140%" height="145%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="5" floodColor="#0f172a" floodOpacity="0.06" />
+                  </filter>
+                </defs>
+
+                {/* ── Left Column: Floating Tools ── */}
+                <g className="wid-visual-left-col">
+                  {/* Top Swatch Pill Card */}
+                  <g className="wid-v-swatch-card">
+                    <rect
+                      x="56"
+                      y="18"
+                      width="48"
+                      height="74"
+                      rx="14"
+                      fill="#ffffff"
+                      stroke="rgba(226, 232, 240, 0.85)"
+                      strokeWidth="1"
+                      filter="url(#v-chip-shadow)"
+                    />
+                    {/* Dot 1: Blue */}
+                    <circle cx="80" cy="34" r="8" fill="url(#dot-blue-3d)" className="wid-v-dot wid-v-dot-1" />
+                    {/* Dot 2: Purple */}
+                    <circle cx="80" cy="55" r="8" fill="url(#dot-purple-3d)" className="wid-v-dot wid-v-dot-2" />
+                    {/* Dot 3: Pink */}
+                    <circle cx="80" cy="76" r="8" fill="url(#dot-pink-3d)" className="wid-v-dot wid-v-dot-3" />
                   </g>
 
-                  {/* Palette Swatch 2: Electric Indigo */}
-                  <g className="wid-swatch-chip wid-swatch-2">
-                    <rect x="20" y="58" width="68" height="26" rx="13" fill="#ffffff" stroke="rgba(31, 91, 255, 0.3)" strokeWidth="1" filter="drop-shadow(0 2px 5px rgba(15, 23, 42, 0.05))" />
-                    <circle cx="33" cy="71" r="7" fill="#1f5bff" />
-                    <text x="46" y="74" fill="#334155" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="600">
-                      Brand
-                    </text>
-                  </g>
-
-                  {/* Palette Swatch 3: Gold Amber */}
-                  <g className="wid-swatch-chip wid-swatch-3">
-                    <rect x="20" y="92" width="68" height="26" rx="13" fill="#ffffff" stroke="rgba(245, 158, 11, 0.3)" strokeWidth="1" filter="drop-shadow(0 2px 5px rgba(15, 23, 42, 0.05))" />
-                    <circle cx="33" cy="105" r="7" fill="#f59e0b" />
-                    <text x="46" y="108" fill="#334155" fontSize="9" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="600">
-                      Warm
-                    </text>
-                  </g>
-
-                  {/* Contrast Score Pill */}
-                  <g className="wid-contrast-pill">
-                    <rect x="20" y="128" width="68" height="18" rx="9" fill="rgba(16, 185, 129, 0.1)" stroke="rgba(16, 185, 129, 0.3)" strokeWidth="0.8" />
-                    <text x="54" y="140" textAnchor="middle" fill="#059669" fontSize="8" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="700">
-                      AAA 14:1
+                  {/* Bottom Typography "Aa" Card */}
+                  <g className="wid-v-type-card">
+                    <rect
+                      x="56"
+                      y="100"
+                      width="48"
+                      height="46"
+                      rx="13"
+                      fill="#ffffff"
+                      stroke="rgba(226, 232, 240, 0.85)"
+                      strokeWidth="1"
+                      filter="url(#v-chip-shadow)"
+                    />
+                    <text
+                      x="80"
+                      y="129"
+                      textAnchor="middle"
+                      fill="#1e293b"
+                      fontSize="17"
+                      fontFamily="Geist, -apple-system, BlinkMacSystemFont, sans-serif"
+                      fontWeight="800"
+                      letterSpacing="-0.5"
+                    >
+                      Aa
                     </text>
                   </g>
                 </g>
 
-                {/* ── Main Hero UI Card: Visual Hierarchy & Display Typography ── */}
-                <g className="wid-ui-card" transform="translate(100, 14)">
-                  {/* Floating Teal Glass Card */}
+                {/* ── Right Canvas Window: Artwork with Figma Selection & Cursor ── */}
+                <g className="wid-visual-canvas-card">
+                  {/* Main Canvas White Card */}
                   <rect
-                    x="0"
-                    y="0"
-                    width="216"
-                    height="152"
+                    x="122"
+                    y="18"
+                    width="168"
+                    height="128"
                     rx="18"
-                    fill="url(#teal-card-grad)"
-                    stroke="rgba(255, 255, 255, 0.35)"
-                    strokeWidth="1.2"
-                    filter="drop-shadow(0 12px 24px rgba(13, 148, 136, 0.25))"
-                    className="wid-teal-card-base"
-                  />
-                  <defs>
-                    <linearGradient id="teal-card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#14b8a6" />
-                      <stop offset="60%" stopColor="#0d9488" />
-                      <stop offset="100%" stopColor="#0f766e" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Glass Sheen Top Arc */}
-                  <path
-                    d="M 0 18 Q 109 4 218 18 L 218 0 L 0 0 Z"
-                    fill="rgba(255, 255, 255, 0.12)"
-                  />
-
-                  {/* Avatar with Golden Aura */}
-                  <circle
-                    cx="36"
-                    cy="40"
-                    r="16"
-                    fill="#fbbf24"
-                    className="wid-sun-avatar"
-                  />
-                  <circle cx="36" cy="40" r="16" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" />
-
-                  {/* Typography Display "Aa" */}
-                  <text
-                    x="70"
-                    y="50"
                     fill="#ffffff"
-                    fontFamily="Bricolage Grotesque, system-ui, sans-serif"
-                    fontSize="34"
-                    fontWeight="800"
-                    letterSpacing="-1.5"
-                    className="wid-glyph-aa"
-                  >
-                    Aa
-                  </text>
-
-                  {/* Type Spec Pill */}
-                  <rect
-                    x="132"
-                    y="32"
-                    width="72"
-                    height="16"
-                    rx="8"
-                    fill="rgba(0, 0, 0, 0.2)"
-                    stroke="rgba(255, 255, 255, 0.25)"
-                    strokeWidth="0.8"
-                  />
-                  <text
-                    x="168"
-                    y="43"
-                    textAnchor="middle"
-                    fill="#ffffff"
-                    fontSize="8.5"
-                    fontFamily="system-ui, -apple-system, sans-serif"
-                    fontWeight="600"
-                  >
-                    Display · 34px
-                  </text>
-
-                  {/* Visual Hierarchy: Headline Bar */}
-                  <rect
-                    x="22"
-                    y="76"
-                    width="150"
-                    height="7"
-                    rx="3.5"
-                    fill="#ffffff"
-                    opacity="0.95"
-                    className="wid-line-primary"
+                    stroke="rgba(226, 232, 240, 0.9)"
+                    strokeWidth="1"
+                    filter="url(#v-card-shadow)"
                   />
 
-                  {/* Visual Hierarchy: Subhead Bar */}
-                  <rect
-                    x="22"
-                    y="90"
-                    width="110"
-                    height="5.5"
-                    rx="2.75"
-                    fill="#ffffff"
-                    opacity="0.6"
-                    className="wid-line-secondary"
-                  />
+                  {/* Resizing Artwork Selection Group */}
+                  <g className="wid-v-art-selection">
+                    {/* Image Thumbnail with Rounded Corners */}
+                    <g clipPath="url(#v-art-clip)">
+                      <clipPath id="v-art-clip">
+                        <rect x="138" y="32" width="108" height="64" rx="10" />
+                      </clipPath>
+                      {/* Background Sky */}
+                      <rect x="138" y="32" width="108" height="64" fill="url(#visual-sky-grad)" />
+                      {/* Golden Sun */}
+                      <circle cx="218" cy="46" r="6.5" fill="#fef08a" />
+                      {/* Mountain 1: Background Peak */}
+                      <polygon points="174,48 214,84 150,84" fill="#4338ca" opacity="0.8" />
+                      {/* Mountain 2: Midground Peak */}
+                      <polygon points="154,58 190,88 136,88" fill="#312e81" opacity="0.9" />
+                      {/* Mountain 3: Foreground Slope */}
+                      <polygon points="186,52 230,90 162,90" fill="#1e1b4b" />
+                    </g>
 
-                  {/* Visual Hierarchy: Caption Line */}
-                  <rect
-                    x="22"
-                    y="102"
-                    width="70"
-                    height="5"
-                    rx="2.5"
-                    fill="#ffffff"
-                    opacity="0.35"
-                  />
+                    {/* Figma Blue Bounding Box */}
+                    <rect
+                      x="134"
+                      y="28"
+                      width="116"
+                      height="72"
+                      rx="3"
+                      fill="none"
+                      stroke="#2563eb"
+                      strokeWidth="1.5"
+                      className="wid-v-bounding-box"
+                    />
 
-                  {/* Elevated White Glass CTA Button */}
-                  <rect
-                    x="22"
-                    y="118"
-                    width="96"
-                    height="22"
-                    rx="11"
-                    fill="#ffffff"
-                    className="wid-white-pill-btn"
-                  />
-                  <text
-                    x="70"
-                    y="132"
-                    textAnchor="middle"
-                    fill="#0f766e"
-                    fontSize="9.5"
-                    fontFamily="system-ui, -apple-system, sans-serif"
-                    fontWeight="700"
-                  >
-                    View Layout →
-                  </text>
+                    {/* Corner Handle: Top-Left */}
+                    <circle cx="134" cy="28" r="3.2" fill="#ffffff" stroke="#2563eb" strokeWidth="1.6" />
+                    {/* Corner Handle: Top-Right */}
+                    <circle cx="250" cy="28" r="3.2" fill="#ffffff" stroke="#2563eb" strokeWidth="1.6" />
+                    {/* Corner Handle: Bottom-Left */}
+                    <circle cx="134" cy="100" r="3.2" fill="#ffffff" stroke="#2563eb" strokeWidth="1.6" />
+                    {/* Corner Handle: Bottom-Right (Active Drag Point) */}
+                    <circle cx="250" cy="100" r="3.2" fill="#ffffff" stroke="#2563eb" strokeWidth="1.6" />
+
+                    {/* Mouse Cursor Pointer (Clicking on bottom-right handle) */}
+                    <g className="wid-v-cursor" transform="translate(247, 97)">
+                      <path
+                        d="M 2 2 L 6 17 L 9.5 12.5 L 14.5 16.5 L 16.5 14.5 L 11.5 10.5 L 16 8 Z"
+                        fill="#0f172a"
+                        stroke="#ffffff"
+                        strokeWidth="1.2"
+                        strokeLinejoin="round"
+                      />
+                    </g>
+                  </g>
+
+                  {/* Below the artwork: Skeleton text placeholders */}
+                  <rect x="138" y="108" width="56" height="6" rx="3" fill="#475569" opacity="0.85" />
+                  <rect x="138" y="118" width="86" height="5" rx="2.5" fill="#cbd5e1" opacity="0.65" />
                 </g>
               </svg>
             </div>

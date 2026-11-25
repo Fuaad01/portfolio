@@ -1,3 +1,8 @@
+export interface ProjectTag {
+  label: string;
+  iconName: string; // react-icons icon name
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -5,6 +10,7 @@ export interface Project {
   description: string;
   longDescription: string;
   tags: string[];
+  tagsMeta?: ProjectTag[];
   image: string;
   video?: string;
   tools: string;
@@ -92,11 +98,17 @@ const projects: Project[] = [
   {
     id: "mdoc-redesign",
     title: "Reimagining the Healthcare Experience",
-    subtitle: "Mobile App Design — mDoc",
+    subtitle: "Mobile App Redesign — mDoc",
     description: "mDoc is a healthcare platform that allows users to book doctor appointments from home with ease. It reduces time, travel, and cost, especially for patients in rural areas facing accessibility challenges. With a simple 4-step process, it makes healthcare access faster, convenient, and user-friendly.",
     longDescription:
       "mDoc is a healthcare platform that allows users to book doctor appointments from home with ease. It reduces time, travel, and cost, especially for patients in rural areas facing accessibility challenges. With a simple 4-step process, it makes healthcare access faster, convenient, and user-friendly.",
     tags: ["UX Design", "UI Design", "Mobile App"],
+    tagsMeta: [
+      { label: "UX Research", iconName: "FiSearch" },
+      { label: "User Flows", iconName: "FiGrid" },
+      { label: "UI Design", iconName: "FiLayers" },
+      { label: "Prototyping", iconName: "FiZap" },
+    ],
     image: "/images/mdoc-mockup-1.gif",
     video: "/images/mdoc-mockup.webm",
     tools: "Figma",
@@ -421,6 +433,12 @@ const projects: Project[] = [
     longDescription:
       "A comprehensive UX and UI redesign of the LINGsCARS website â€” one of the UK's most distinctive car leasing platforms. The goal was to modernise the visual language while improving usability, information hierarchy, and conversion on the Homepage and Browse Deals page.",
     tags: ["UX Design", "UI Design", "Landing Page"],
+    tagsMeta: [
+      { label: "UX Research", iconName: "FiSearch" },
+      { label: "UI Design", iconName: "FiLayers" },
+      { label: "Wireframing", iconName: "FiEdit" },
+      { label: "Prototyping", iconName: "FiZap" },
+    ],
     image: "/images/lingscars-main-1.png",
     tools: "Figma",
     link: "#",

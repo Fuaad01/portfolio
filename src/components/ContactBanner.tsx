@@ -12,6 +12,10 @@ const ContactBanner = () => {
           </span>
         </h2>
 
+        <p className="contact-banner-subtitle">
+          I’m always open to exciting projects and new opportunities.
+        </p>
+
         <div className="contact-pill-container">
           <div className="contact-pill-ambient-glow" aria-hidden="true" />
           <a

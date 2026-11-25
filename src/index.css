@@ -1,6 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@800;900&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Syne:wght@700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Allura&display=swap");
 
 
 :root {
@@ -23,7 +26,7 @@
 /* Custom Smooth Animated Scrollbar */
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(31, 91, 255, 0.45) rgba(15, 23, 42, 0.04);
+  scrollbar-color: rgba(36, 87, 245, 0.45) rgba(8, 8, 8, 0.04);
 }
 
 ::-webkit-scrollbar {
@@ -32,11 +35,11 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.04);
+  background: rgba(8, 8, 8, 0.04);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(31, 91, 255, 0.45);
+  background: rgba(36, 87, 245, 0.45);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: padding-box;
@@ -44,51 +47,51 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(31, 91, 255, 0.85);
+  background: rgba(36, 87, 245, 0.85);
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: var(--accentColorHover, #1646cc);
+  background: var(--accentColorHover, #1a49e0);
   background-clip: padding-box;
 }
 
 :root {
-  /* ── Core Brand / Accent Tokens (Single Source of Truth) ── */
-  --accentColor: #1f5bff;
-  --accentColorHover: #1646cc;
-  --accentColorActive: #0e34a8;
-  --accentLight: rgba(31, 91, 255, 0.08);
-  --accentLightHover: rgba(31, 91, 255, 0.14);
-  --accentBorder: rgba(31, 91, 255, 0.22);
-  --accentBorderHover: rgba(31, 91, 255, 0.45);
-  --accentGlow: rgba(31, 91, 255, 0.35);
-  --accentGlowStrong: rgba(31, 91, 255, 0.6);
+  /* ── Core Brand / Accent Tokens (Electric Blue) ── */
+  --accentColor: #2457F5;
+  --accentColorHover: #1a49e0;
+  --accentColorActive: #1237b8;
+  --accentLight: rgba(36, 87, 245, 0.08);
+  --accentLightHover: rgba(36, 87, 245, 0.14);
+  --accentBorder: rgba(36, 87, 245, 0.22);
+  --accentBorderHover: rgba(36, 87, 245, 0.45);
+  --accentGlow: rgba(36, 87, 245, 0.35);
+  --accentGlowStrong: rgba(36, 87, 245, 0.6);
 
-  /* ── Canvas & Surface Backgrounds ── */
-  --page-bg: #f7f9fd;
-  --page-bg-rgb: 247, 249, 253;
+  /* ── Canvas & Surface Backgrounds (Ice White palette) ── */
+  --page-bg: #FAFBFC;
+  --page-bg-rgb: 250, 251, 252;
   --card-bg: #ffffff;
-  --card-bg-subtle: #f8fafc;
-  --card-bg-muted: #f1f5f9;
+  --card-bg-subtle: #f0f4f8;
+  --card-bg-muted: #e2e8f0;
 
-  /* ── Typography / Text Colors ── */
-  --text-heading: #0a0d14;
-  --text-main: #334155;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
+  /* ── Typography / Text Colors (Obsidian Black) ── */
+  --text-heading: #080808;
+  --text-main: #24292f;
+  --text-muted: #57606a;
+  --text-light: #8c959f;
   --text-on-accent: #ffffff;
 
   /* ── Borders & Outlines ── */
-  --border-light: rgba(15, 23, 42, 0.08);
-  --border-medium: rgba(15, 23, 42, 0.14);
-  --border-hover: rgba(31, 91, 255, 0.35);
+  --border-light: rgba(8, 8, 8, 0.08);
+  --border-medium: rgba(8, 8, 8, 0.14);
+  --border-hover: rgba(36, 87, 245, 0.35);
 
   /* ── Shadows ── */
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 25px -4px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.08);
-  --shadow-accent: 0 12px 28px -4px rgba(31, 91, 255, 0.45);
+  --shadow-sm: 0 2px 8px rgba(8, 8, 8, 0.04);
+  --shadow-md: 0 10px 25px -4px rgba(8, 8, 8, 0.06);
+  --shadow-lg: 0 20px 40px -10px rgba(8, 8, 8, 0.08);
+  --shadow-accent: 0 12px 28px -4px rgba(36, 87, 245, 0.45);
   --vh: 100vh;
   --vh: 100svh;
   --cWidth: calc(100% - 32px);
@@ -163,14 +166,18 @@ a:hover {
 
 .btn-primary,
 .btn-secondary {
-  display: inline-block;
-  padding: 16px 32px;
-  background: linear-gradient(180deg, var(--accentColor, #1f5bff) 0%, var(--accentColorHover, #1646cc) 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 13px 28px;
+  background: linear-gradient(180deg, var(--accentColor, #2457F5) 0%, var(--accentColorHover, #1a49e0) 100%);
   color: #ffffff;
   font-family: "Geist", sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
   text-decoration: none;
   text-transform: capitalize;
   border-radius: 100px;
@@ -178,11 +185,6 @@ a:hover {
   cursor: pointer;
   position: relative;
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  box-shadow:
-    0 10px 25px -10px rgba(0, 0, 0, 0.9),
-    0 0 12px var(--accentBorder, rgba(31, 91, 255, 0.2)),
-    /* Subtle blue glow */
-    inset 0 1px 1px rgba(255, 255, 255, 0.1);
   user-select: none;
 }
 
@@ -196,9 +198,9 @@ a:hover {
   padding: 1.5px;
   /* Border thickness */
   background: linear-gradient(90deg,
-      rgba(31, 91, 255, 0.2) 0%,
-      var(--accentColor, #1f5bff) 50%,
-      rgba(31, 91, 255, 0.2) 100%);
+      rgba(36, 87, 245, 0.2) 0%,
+      var(--accentColor, #2457F5) 50%,
+      rgba(36, 87, 245, 0.2) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -222,18 +224,14 @@ a:hover {
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #336dff 0%, var(--accentColor, #1f5bff) 100%);
   transform: translateY(-2px);
-  box-shadow: 0 0 20px var(--accentGlowStrong, rgba(31, 91, 255, 0.6)),
-    0 15px 35px -12px rgba(0, 0, 0, 0.9),
-    inset 0 1px 1px rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
 .btn-secondary:hover {
   background: linear-gradient(180deg, #252528 0%, #151517 100%);
   transform: translateY(-2px);
-  box-shadow: 0 0 20px var(--accentGlow, rgba(31, 91, 255, 0.4)),
+  box-shadow: 0 0 20px var(--accentGlow, rgba(36, 87, 245, 0.4)),
     0 15px 35px -12px rgba(0, 0, 0, 0.9),
     inset 0 1px 1px rgba(255, 255, 255, 0.15);
   color: #fff;

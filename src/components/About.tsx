@@ -32,7 +32,7 @@ const About = () => {
       <div className="about-box">
         <SectionHeader
           tag="ABOUT"
-          title="A little about me"
+          title="A Little About Me"
         />
         <div className="about-bento-grid">
           {/* ════════════════════ ROW 1 (TOP) ════════════════════ */}
@@ -41,8 +41,16 @@ const About = () => {
             <div className="bento-card bento-card-whoiam">
               <div className="bento-card-tag">WHO I AM</div>
               <h3 className="whoiam-headline">
-                A UX/UI and Product Designer, with 3+ years of experience in designing intuitive digital experiences. Skilled in UX strategy, wireframing, prototyping, and high-fidelity UI design with a focus on user-centered design. Experienced in Agile environments and AI-assisted design tools for research, ideation, and rapid prototyping.
+                I'm Mohammed Fuaaduddin a UX/UI & Product Designer crafting user-centered digital experiences that are simple, useful, and impactful.
               </h3>
+              <div className="whoiam-body">
+                <p>
+                  I turn complex problems into clear, intuitive, and delightful interfaces through user research, UX strategy, information architecture, wireframing, prototyping, and visual design.
+                </p>
+                <p>
+                  I focus on creating products that balance user needs, business goals, and aesthetic quality.
+                </p>
+              </div>
             </div>
 
             {/* Card 2: PROFILE PHOTO (Middle column) */}
@@ -58,15 +66,16 @@ const About = () => {
             <div className="bento-col-right-top">
               {/* Card 3: 3+ EXPERIENCE */}
               <div className="bento-card bento-card-stat-exp">
-                <div className="stat-exp-number">
-                  3<span className="stat-exp-plus">+</span>
+                <div className="stat-exp-header">
+                  <div className="stat-exp-badge-num">3+</div>
+                  <div className="stat-exp-title">
+                    <span>Years of</span>
+                    <span>Design Experience</span>
+                  </div>
                 </div>
-                <div className="stat-exp-info">
-                  <h4 className="stat-exp-label">
-                    years designing intuitive digital products
-                  </h4>
-                  <p className="stat-exp-subtext">Most recently at IBaseIT</p>
-                </div>
+                <p className="stat-exp-desc">
+                  Designing intuitive and impactful digital products.
+                </p>
               </div>
 
               {/* Card 4: LOCATION */}

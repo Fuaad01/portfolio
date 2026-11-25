@@ -240,7 +240,7 @@ const CaseStudy = () => {
     return (
       <div className="cs-not-found">
         <h2>Case study not found.</h2>
-        <Link to="/" className="cs-back-btn">← Back to Home</Link>
+        <Link to="/" className="cs-back-btn">Back to Home</Link>
       </div>
     );
   }
@@ -755,12 +755,12 @@ const CaseStudy = () => {
                   <div className="cs-prototype-grid">
                     {project.prototypeLink && (
                       <a href={project.prototypeLink} target="_blank" rel="noopener noreferrer" className="cs-cta">
-                        {project.mobilePrototypeLink ? "View Website Prototype" : "View Prototype"} <span className="cs-cta-icon">↗</span>
+                        {project.mobilePrototypeLink ? "View Website Prototype" : "View Prototype"} <span className="cs-cta-icon"></span>
                       </a>
                     )}
                     {project.mobilePrototypeLink && (
                       <a href={project.mobilePrototypeLink} target="_blank" rel="noopener noreferrer" className="cs-cta">
-                        View Mobile Prototype <span className="cs-cta-icon">↗</span>
+                        View Mobile Prototype <span className="cs-cta-icon"></span>
                       </a>
                     )}
                   </div>

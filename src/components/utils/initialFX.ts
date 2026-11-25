@@ -92,15 +92,16 @@ export function initialFX() {
     }
   }
 
+  // Animate hero topbar and other fade elements
   gsap.fromTo(
-    [".header", ".icons-section", ".nav-fade"],
-    { opacity: 0 },
+    [".hero-topbar", ".icons-section", ".nav-fade"],
+    { opacity: 0, y: -10 },
     {
       opacity: 1,
-      duration: 1.2,
-      ease: "power1.inOut",
+      y: 0,
+      duration: 1,
+      ease: "power2.out",
       delay: 0.1,
-      clearProps: "opacity"
     }
   );
 }

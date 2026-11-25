@@ -24,42 +24,42 @@
   background: var(--card-bg, #ffffff);
   border: 1px solid var(--border-light, rgba(15, 23, 42, 0.08));
   border-radius: 24px;
-  padding: 32px;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  padding: 36px 36px 32px 36px;
+  box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.04), 0 2px 8px -1px rgba(15, 23, 42, 0.02);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .experience-item:hover {
-  border-color: var(--accentBorder, rgba(31, 91, 255, 0.25));
-  box-shadow: 0 16px 36px -8px var(--accentLight, rgba(31, 91, 255, 0.08));
+  border-color: var(--accentBorder, rgba(37, 99, 235, 0.28));
+  box-shadow: 0 16px 40px -8px rgba(37, 99, 235, 0.09);
 }
 
+/* ── Card Header: Logo, Company, Role, Date ── */
 .experience-header {
   display: flex;
   align-items: center;
   gap: 20px;
-}
-
-@media screen and (max-width: 768px) {
-  /* .experience-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  } */
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .experience-logo {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accentBorder, rgba(31, 91, 255, 0.2));
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(37, 99, 235, 0.2);
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 24px;
-  color: var(--accentColor, #1f5bff);
-  background-color: var(--accentLight, rgba(31, 91, 255, 0.08));
+  font-size: 22px;
+  color: #2563eb;
+  background-color: #eff6ff;
   flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.experience-item:hover .experience-logo {
+  transform: scale(1.04);
 }
 
 .experience-info {
@@ -68,147 +68,336 @@
   flex-grow: 1;
 }
 
-.role-date-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
-.experience-role {
-  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  margin: 0;
-  color: var(--accentColor, #1f5bff);
-}
-
-.experience-date {
-  font-size: 15px;
-  font-weight: 500;
-  color: #64748b;
-  white-space: nowrap;
-}
-
 .company-name {
   font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 24px;
   font-weight: 700;
   margin: 0;
   color: #0f172a;
+  letter-spacing: -0.02em;
 }
 
-/* Removed .role-date in favor of .experience-role and .experience-date */
-
-.experience-desc {
-  margin-top: 16px;
-  margin-left: 0;
-  padding-top: 16px;
-  border-top: 1px solid rgba(15, 23, 42, 0.08);
+.role-date-container {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
 }
 
-.experience-desc p,
-.experience-desc ul {
-  font-size: 15.5px;
-  font-weight: 400;
-  line-height: 25px;
+.experience-role {
+  font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  color: #2563eb;
+}
+
+.experience-date-pill {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-family: Geist, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* ── 2-Column Body: Bullets on Left, Illustration on Right ── */
+.experience-body {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 36px;
+  align-items: center;
+  padding: 28px 0 24px 0;
+}
+
+.experience-bullets-col {
+  width: 100%;
+}
+
+.exp-bullets-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.exp-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.exp-check-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2.5px;
+}
+
+.exp-check-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.exp-bullet-text {
+  font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.56;
   color: #334155;
   margin: 0;
-  letter-spacing: 0.1px;
+  letter-spacing: -0.01em;
 }
 
-.experience-desc ul {
-  padding-left: 20px;
+.exp-bullet-text strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ── Right Column: Vector UI Mockup Illustration ── */
+.experience-illustration-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 32px;
+  border-left: 1px solid rgba(15, 23, 42, 0.08);
+  height: 100%;
+  min-height: 240px;
+}
+
+.exp-illustration-wrapper {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-illustration-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ── Micro-Animations for Illustration ── */
+@keyframes expFloatDesktop {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes expFloatMobile {
+  0% {
+    transform: translate(42px, 68px) rotate(-8deg);
+  }
+  50% {
+    transform: translate(42px, 64px) rotate(-7deg);
+  }
+  100% {
+    transform: translate(42px, 68px) rotate(-8deg);
+  }
+}
+
+@keyframes expSparklePulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes expCursorClick {
+  0%, 100% {
+    transform: translate(266px, 144px) scale(1);
+  }
+  50% {
+    transform: translate(264px, 142px) scale(0.94);
+  }
+}
+
+.exp-svg-desktop {
+  animation: expFloatDesktop 5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.exp-svg-mobile {
+  animation: expFloatMobile 4.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.exp-svg-sparkles {
+  animation: expSparklePulse 3s ease-in-out infinite;
+  transform-origin: 290px 42px;
+}
+
+.exp-svg-cursor {
+  animation: expCursorClick 3.2s ease-in-out infinite;
+}
+
+/* ── Bottom Skill Tags Row ── */
+.experience-tags-container {
+  padding-top: 22px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
   margin-top: 8px;
-}
-
-.experience-desc li {
-  margin-bottom: 8px;
-}
-
-.experience-desc li:last-child {
-  margin-bottom: 0;
 }
 
 .experience-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 12px;
+  align-items: center;
 }
 
 .experience-tag {
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
   font-weight: 500;
-  color: #334155;
-  background: #f1f5f9;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 100px;
-  padding: 5px 14px;
-  letter-spacing: 0.3px;
-  transition: all 0.2s ease;
+  line-height: 1.2;
+  min-height: 30px;
+  color: #1e293b;
+  background: #eff6ff;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: 9999px;
+  padding: 6px 14px;
+  letter-spacing: -0.01em;
+  transition: all 0.22s ease;
+  cursor: default;
 }
 
 .experience-tag:hover {
-  background: var(--accentLight, rgba(31, 91, 255, 0.08));
-  color: var(--accentColor, #1f5bff);
-  border-color: var(--accentBorder, rgba(31, 91, 255, 0.25));
+  background: #e0edff;
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.35);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.15);
 }
 
-/* Responsive */
-@media screen and (max-width: 768px) {
-  .experience-section {
-    padding: 40px 0;
+.exp-tag-icon {
+  font-size: 15px;
+  color: #2563eb;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.experience-tag:hover .exp-tag-icon {
+  transform: scale(1.1);
+}
+
+.exp-tag-label {
+  line-height: 1;
+}
+
+/* ── Responsive Adaptations ── */
+@media screen and (max-width: 1040px) {
+  .experience-body {
+    grid-template-columns: 1fr 300px;
+    gap: 28px;
   }
 
-  .experience-info {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
+  .experience-illustration-col {
+    padding-left: 24px;
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .experience-body {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .experience-illustration-col {
+    border-left: none;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    padding-left: 0;
+    padding-top: 28px;
+    min-height: auto;
+  }
+
+  .exp-illustration-wrapper {
+    max-width: 320px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .experience-section {
+    padding: 50px 0;
   }
 
   .experience-item {
-    padding: 24px 16px;
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .experience-header {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 18px;
   }
 
   .company-name {
-    font-size: 24px;
-    margin-top: 10px;
-  }
-
-  .experience-role {
-    font-size: 15px;
-    color: var(--accentColor, #1f5bff);
-  }
-
-  .experience-date {
-    font-size: 14px;
-    color: #64748b;
-    margin-top: 10px;
-    display: block;
-  }
-
-  .experience-logo {
-    width: 56px;
-    height: 56px;
     font-size: 22px;
   }
 
-  .experience-desc {
-    margin-top: 16px;
+  .experience-date-pill {
+    width: 100%;
+    text-align: center;
+    padding: 5px 12px;
+    font-size: 13px;
   }
 
-  .role-date-container {
-    display: block;
+  .experience-body {
+    padding: 20px 0 18px 0;
+    gap: 24px;
   }
 
-}
-
-@media screen and (max-width: 500px) {
-  .experience-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0px;
+  .exp-bullets-list {
+    gap: 13px;
   }
 
+  .exp-bullet-text {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .exp-check-icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+  }
+
+  .exp-check-svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .experience-tags-container {
+    padding-top: 18px;
+  }
+
+  .experience-tags {
+    gap: 8px;
+  }
+
+  .experience-tag {
+    padding: 5px 12px;
+    font-size: 12px;
+    min-height: 28px;
+    gap: 5px;
+  }
 }

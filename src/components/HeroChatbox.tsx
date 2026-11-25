@@ -205,19 +205,6 @@ const HeroChatbox = ({ onClose }: HeroChatboxProps = {}) => {
               </div>
             </div>
 
-            {/* Greeting 2 */}
-            {greetingDone && (
-              <div className="chatbox-msg-row chatbox-bubble-enter">
-                <div className="chatbox-mini-avatar">
-                  <img src="/images/ai-girl-avatar.jpg" alt="AI" />
-                </div>
-                <div className="chatbox-ai-response">
-                  <p className="chatbox-ai-text">
-                    Ask about his skills, tools, or experience. Pick a question below.
-                  </p>
-                </div>
-              </div>
-            )}
 
             {/* Q&A exchange — appears after a chip is clicked */}
             {hasAnswer && (

@@ -29,8 +29,9 @@ const Footer = () => {
             RESUME
           </a>
           <a
-            href="https://www.instagram.com/mohammed_fuaaduddin?igsh=b21lODJ4Z2UwMjVv"
+            href="https://www.instagram.com/mohammed_fuaaduddin/"
             target="_blank"
+            rel="noopener noreferrer"
             className="footer-pill"
           >
             INSTAGRAM
@@ -41,7 +42,7 @@ const Footer = () => {
         </div>
         <div className="footer-right">
           <button onClick={scrollToTop} className="back-to-top">
-            Back to top ↑
+            Back to top
           </button>
         </div>
       </div>

@@ -15,6 +15,7 @@ const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
+
   useEffect(() => {
     const updateScrolled = () => {
       const scrollPos =
@@ -22,6 +23,7 @@ const Navbar = () => {
         window.scrollY ||
         document.documentElement.scrollTop ||
         0;
+
       setScrolled(scrollPos > 30);
     };
 
@@ -35,6 +37,7 @@ const Navbar = () => {
       autoResize: true,
       ignoreMobileResize: true,
     });
+
     setSmoother(smootherInstance);
 
     const st = ScrollTrigger.create({
@@ -44,38 +47,44 @@ const Navbar = () => {
       },
     });
 
-    smoother.scrollTop(0);
+    smootherInstance.scrollTop(0);
+
     // Only pause if loading screen is active
     if (document.querySelector(".loading-screen")) {
-      smoother.paused(true);
+      smootherInstance.paused(true);
     } else {
-      smoother.paused(false);
+      smootherInstance.paused(false);
     }
+
     ScrollSmoother.refresh(true);
 
     const handleResize = () => {
       ScrollSmoother.refresh(true);
       updateScrolled();
     };
+
     window.addEventListener("resize", handleResize);
 
     const smoothContent = document.getElementById("smooth-content");
     let lastHeight = smoothContent?.scrollHeight || 0;
-    let resizeTimer: ReturnType<typeof setTimeout>;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+
     const resizeObserver = new ResizeObserver(() => {
       clearTimeout(resizeTimer);
+
       resizeTimer = setTimeout(() => {
         const currentHeight = smoothContent?.scrollHeight || 0;
+
         // Ignore small fractional changes and avoid infinite loops from pin-spacers
         if (Math.abs(currentHeight - lastHeight) > 50) {
           lastHeight = currentHeight;
-          if (smoother) {
-            ScrollSmoother.refresh(true);
-          }
+
+          ScrollSmoother.refresh(true);
           ScrollTrigger.refresh();
         }
       }, 250);
     });
+
     if (smoothContent) {
       resizeObserver.observe(smoothContent);
     }
@@ -84,48 +93,73 @@ const Navbar = () => {
       const element = e.currentTarget as HTMLAnchorElement;
       const sectionId = element.getAttribute("data-href");
 
+      if (!sectionId) return;
+
       if (window.innerWidth > 1024) {
         e.preventDefault();
 
         if (location.pathname === "/") {
           // On homepage: smooth scroll with offset for fixed header
-          smoother.scrollTo(sectionId, true, "top 100px");
+          smootherInstance.scrollTo(sectionId, true, "top 100px");
         } else {
           // On other page: navigate to homepage section
           navigate(`/${sectionId}`);
         }
       } else {
-        // Mobile behavior: let the link handle it or navigate
+        // Mobile behavior
         if (location.pathname !== "/") {
           e.preventDefault();
           navigate(`/${sectionId}`);
         }
       }
+
       setMenuOpen(false);
     };
 
-    const links = document.querySelectorAll(".nav-links a, .mobile-menu a");
+    const links = document.querySelectorAll(
+      ".nav-links a, .mobile-menu a"
+    );
+
     links.forEach((elem) => {
       elem.addEventListener("click", handleLinkClick);
     });
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
 
     updateScrolled();
 
     return () => {
       st.kill();
-      if (smootherInstance) {
-        smootherInstance.kill();
-      }
-      if (smoothContent) {
-        resizeObserver.unobserve(smoothContent);
-      }
+
+      smootherInstance.kill();
+
+      resizeObserver.disconnect();
+      clearTimeout(resizeTimer);
+
       window.removeEventListener("scroll", updateScrolled);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("keydown", handleKeyDown);
+
       links.forEach((link) => {
         link.removeEventListener("click", handleLinkClick);
       });
     };
   }, [location.pathname, navigate]);
+
+
+
+
+
+
+
+
+
 
   return (
     <>
@@ -157,7 +191,27 @@ const Navbar = () => {
           </li>
         </ul>
 
-        {/* Hamburger button */}
+        {/* Right CTA button: Ask AI Assistant */}
+        {/* <button
+          type="button"
+          onClick={handleOpenAiChat}
+          className="navbar-cta-btn navbar-ai-btn"
+          aria-label="Ask AI Assistant"
+        >
+          <span className="navbar-ai-avatar-wrap" aria-hidden="true">
+            <img
+              src="/images/ai-chat-user.png"
+              alt=""
+              className="navbar-ai-avatar-img"
+            />
+            <span className="navbar-ai-badge">
+
+            </span>
+          </span>
+          <span>Ask AI</span>
+        </button> */}
+
+
         <button
           className={`hamburger ${menuOpen ? "active" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -169,8 +223,17 @@ const Navbar = () => {
         </button>
       </div>
 
+      {/* Mobile backdrop overlay to close on outside tap */}
+      {menuOpen && (
+        <div
+          className="mobile-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Mobile dropdown menu — always rendered, animated via .open class */}
-      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
+      <div className={`mobile-menu ${menuOpen ? "open" : ""} ${scrolled ? "mobile-scrolled" : ""}`}>
         <a data-href="#about" href="#about" onClick={() => setMenuOpen(false)}>About</a>
         <a data-href="#work" href="#work" onClick={() => setMenuOpen(false)}>Work</a>
         <a data-href="#contact" href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>

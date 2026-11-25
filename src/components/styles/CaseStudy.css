@@ -61,14 +61,19 @@
 }
 
 .cs-tag {
-  font-size: 13px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  min-height: 30px;
   color: var(--accentColor, #1f5bff);
   background: var(--accentLight, rgba(31, 91, 255, 0.08));
   border: 1px solid var(--accentBorder, rgba(31, 91, 255, 0.2));
-  border-radius: 100px;
-  padding: 6px 18px;
-  letter-spacing: 0.5px;
+  border-radius: 9999px;
+  padding: 6px 14px;
+  letter-spacing: 0.2px;
   box-shadow: 0 2px 8px var(--accentLight, rgba(31, 91, 255, 0.06));
 }
 
@@ -945,35 +950,25 @@
 .cs-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 14px 28px;
-  background: var(--accentColor, #1f5bff);
+  min-height: 46px;
+  padding: 13px 28px;
+  background: linear-gradient(180deg, var(--accentColor, #1f5bff) 0%, var(--accentColorHover, #1646cc) 100%);
   color: #ffffff !important;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 600;
+  line-height: 1.2;
   border-radius: 100px;
   text-decoration: none;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 10px 25px -4px var(--accentGlow, rgba(31, 91, 255, 0.4));
+  box-sizing: border-box;
 }
 
 .cs-cta:hover {
-  background: var(--accentColorHover, #1646cc);
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -4px var(--accentGlowStrong, rgba(31, 91, 255, 0.55));
   color: #ffffff !important;
-}
-
-.cs-cta-icon {
-  font-size: 18px;
-  font-weight: 700;
-  margin-left: 4px;
-  transition: transform 0.2s ease;
-}
-
-.cs-cta:hover .cs-cta-icon {
-  transform: translate(2px, -2px);
 }
 
 .cs-footer-contact {
@@ -1919,16 +1914,21 @@
 .cs-back-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
+  min-height: 46px;
+  padding: 13px 28px;
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: 100px;
   color: var(--accentColor, #1f5bff);
+  font-size: 15px;
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
 }
 
 .cs-back-btn:hover {

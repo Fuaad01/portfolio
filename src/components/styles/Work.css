@@ -5,7 +5,7 @@
   padding: 80px 0;
 }
 
-.work-section h2>span {
+.work-section h2 > span {
   color: var(--accentColor);
 }
 
@@ -13,7 +13,7 @@
 .work-stack-layout {
   display: flex;
   align-items: center;
-  gap: 60px;
+  gap: 64px;
   width: 100%;
   will-change: opacity, transform;
 }
@@ -78,17 +78,9 @@
 
 /* Card Exiting Left */
 @keyframes cardExitLeft {
-  from {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-
-  to {
-    transform: translate3d(-120%, 20px, 0) rotate(-14deg) scale(0.92);
-    opacity: 0;
-  }
+  from { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  to   { transform: translate3d(-120%, 20px, 0) rotate(-14deg) scale(0.92); opacity: 0; }
 }
-
 .work-stack-card.is-exiting-left {
   z-index: 3 !important;
   pointer-events: none !important;
@@ -97,17 +89,9 @@
 
 /* Card Exiting Right */
 @keyframes cardExitRight {
-  from {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-
-  to {
-    transform: translate3d(120%, 20px, 0) rotate(14deg) scale(0.92);
-    opacity: 0;
-  }
+  from { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  to   { transform: translate3d(120%, 20px, 0) rotate(14deg) scale(0.92); opacity: 0; }
 }
-
 .work-stack-card.is-exiting-right {
   z-index: 3 !important;
   pointer-events: none !important;
@@ -116,26 +100,16 @@
 
 /* Card Entering Front */
 @keyframes cardEnterFront {
-  from {
-    transform: translate3d(18px, 12px, 0) rotate(4deg) scale(0.96);
-    opacity: 1;
-    filter: brightness(0.96);
-  }
-
-  to {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    opacity: 1;
-    filter: brightness(1);
-  }
+  from { transform: translate3d(18px, 12px, 0) rotate(4deg) scale(0.96); opacity: 1; filter: brightness(0.96); }
+  to   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; filter: brightness(1); }
 }
-
 .work-stack-card.is-entering-front {
   z-index: 2 !important;
   pointer-events: none !important;
   animation: cardEnterFront 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
 
-/* Card Resetting to Back (silent, no animation) */
+/* Card Resetting to Back */
 .work-stack-card.is-resetting-back {
   transform: translate3d(18px, 12px, 0) rotate(4deg) scale(0.96) !important;
   opacity: 1 !important;
@@ -143,12 +117,11 @@
   transition: none !important;
 }
 
-/* Hover lift on idle front/back cards */
+/* Hover lift on idle */
 .work-stack-cards:not(.is-dragging):not(.is-animating):hover .work-stack-card.is-front {
   transform: translate3d(-4px, -6px, 0) rotate(-1.5deg) scale(1.01) !important;
   box-shadow: 0 30px 65px -12px var(--accentLightHover, rgba(31, 91, 255, 0.2)), 0 0 0 1px var(--accentBorder, rgba(31, 91, 255, 0.25));
 }
-
 .work-stack-cards:not(.is-dragging):not(.is-animating):hover .work-stack-card.is-back {
   transform: translate3d(22px, 14px, 0) rotate(5deg) scale(0.96) !important;
 }
@@ -160,7 +133,6 @@
   overflow: hidden;
   background: #ffffff;
 }
-
 .work-stack-card .work-card-image img,
 .work-stack-card .work-card-image video {
   width: 100%;
@@ -170,15 +142,17 @@
   background: #ffffff;
 }
 
-/* ── Info Panel ── */
+/* ─────────────────────────────────────────
+   UPGRADED INFO PANEL
+───────────────────────────────────────── */
 .work-stack-info {
   flex: 1 1 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
-/* Counter */
+/* ── Counter ── */
 .work-stack-counter {
   display: flex;
   align-items: center;
@@ -189,7 +163,6 @@
   height: 28px;
   line-height: 28px;
 }
-
 .counter-ticker-wrapper {
   display: inline-block;
   height: 28px;
@@ -197,43 +170,38 @@
   position: relative;
   min-width: 16px;
 }
-
 .counter-ticker-track {
   display: flex;
   flex-direction: column;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
-
 .counter-current {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   height: 28px;
   line-height: 28px;
-  color: var(--accentColor, #1f5bff);
+  color: var(--accentColor, #2563eb);
   font-size: 22px;
   font-weight: 700;
 }
+.counter-sep { white-space: pre; }
 
-.counter-sep {
-  white-space: pre;
-}
-
-/* Text Container: Overlapping persistent slides with synchronized cross-fade */
+/* ── Text slides container ── */
 .work-stack-text-container {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-  align-items: start;
+  position: relative;
+  width: 100%;
 }
 
 .work-stack-text-slide {
-  grid-column: 1 / -1;
-  grid-row: 1 / -1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
   will-change: transform, opacity;
   opacity: 0;
   transform: translate3d(0, 24px, 0);
@@ -241,9 +209,8 @@
   pointer-events: none;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
 }
-
-/* Active text slide */
 .work-stack-text-slide.is-active {
+  position: relative;
   opacity: 1;
   transform: translate3d(0, 0, 0);
   visibility: visible;
@@ -252,136 +219,184 @@
 
 /* Text Animations */
 @keyframes textExitUp {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translate3d(0, -26px, 0);
-  }
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(0, -26px, 0); }
 }
-
 .work-stack-text-slide.is-exiting-up {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
   visibility: visible !important;
   pointer-events: none !important;
   animation: textExitUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
 
 @keyframes textExitDown {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0);
-  }
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(0, 26px, 0); }
 }
-
 .work-stack-text-slide.is-exiting-down {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
   visibility: visible !important;
   pointer-events: none !important;
   animation: textExitDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
 
 @keyframes textEnterUp {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-
 .work-stack-text-slide.is-entering-up {
+  position: relative !important;
   visibility: visible !important;
   pointer-events: auto !important;
   animation: textEnterUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
 
 @keyframes textEnterDown {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -26px, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  from { opacity: 0; transform: translate3d(0, -26px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-
 .work-stack-text-slide.is-entering-down {
+  position: relative !important;
   visibility: visible !important;
   pointer-events: auto !important;
   animation: textEnterDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
 
+/* ── Title & subtitle ── */
 .work-stack-title-wrap {
   display: flex;
   flex-direction: column;
-  margin-bottom: 8px;
+  gap: 6px;
+  margin: 0;
 }
 
 .work-stack-title {
   font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(22px, 2.5vw, 32px);
-  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 36px);
+  font-weight: 800;
   color: #0f172a;
   margin: 0;
-  line-height: 1.3;
-  letter-spacing: 1px;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
 }
 
 .work-stack-subtitle {
-  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(13px, 1.2vw, 15px);
+  font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(13px, 1.1vw, 15px);
   font-weight: 500;
   color: #64748b;
   margin: 0;
   line-height: 1.4;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.1px;
 }
 
+/* ── Description ── */
 .work-stack-desc {
-  font-size: 15px;
+  font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(14px, 1.1vw, 15.5px);
   font-weight: 400;
   color: #475569;
   margin: 0;
-  line-height: 1.7;
-  letter-spacing: 0.3px;
+  line-height: 1.68;
+  letter-spacing: 0.1px;
 }
 
-/* View Case Study link */
-.work-stack-link {
+/* ── Tag Pills Row ── */
+.work-stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+.work-tag-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  min-height: 30px;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1.4px solid rgba(15, 23, 42, 0.14);
+  border-radius: 9999px;
+  padding: 6px 14px;
+  letter-spacing: -0.01em;
+  transition: all 0.22s ease;
+  cursor: default;
+  box-shadow: 0 1px 4px -1px rgba(15, 23, 42, 0.06);
+}
+
+.work-tag-pill:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
+}
+
+.work-tag-icon {
+  font-size: 15px;
+  color: #2563eb;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.work-tag-pill:hover .work-tag-icon {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.work-tag-label {
+  line-height: 1;
+}
+
+/* ── View Case Study CTA Button ── */
+.work-stack-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--accentColor, #1f5bff);
+  line-height: 1.2;
+  min-height: 46px;
+  color: #ffffff;
+  background: var(--accentColor, #2563eb);
   text-decoration: none;
-  letter-spacing: 0.5px;
+  border-radius: 100px;
+  padding: 13px 28px;
   margin-top: 4px;
-  transition: color 0.25s ease, gap 0.25s ease;
+  letter-spacing: 0.2px;
+  transition: background 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 18px -4px rgba(37, 99, 235, 0.45);
+  align-self: flex-start;
+  box-sizing: border-box;
 }
 
-.work-stack-link:hover {
-  color: var(--accentColorHover, #1646cc);
-  gap: 10px;
+.work-stack-cta:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -6px rgba(37, 99, 235, 0.55);
 }
 
-/* ── Navigation arrows ── */
+.work-stack-cta:active {
+  transform: translateY(0);
+}
+
+/* ── Navigation Arrows ── */
 .work-stack-nav {
   display: flex;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 2px;
 }
 
 .work-nav-btn {
@@ -399,46 +414,57 @@
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
-
 .work-nav-btn:hover:not(:disabled) {
-  background: var(--accentColor, #1f5bff);
-  border-color: var(--accentColor, #1f5bff);
+  background: var(--accentColor, #2563eb);
+  border-color: var(--accentColor, #2563eb);
   color: #ffffff;
   transform: scale(1.08);
-  box-shadow: 0 8px 20px var(--accentGlow, rgba(31, 91, 255, 0.35));
+  box-shadow: 0 8px 20px var(--accentGlow, rgba(37, 99, 235, 0.35));
 }
-
 .work-nav-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
 /* ── Responsive ── */
+@media only screen and (max-width: 1024px) {
+  .work-stack-layout {
+    gap: 48px;
+  }
+}
+
 @media only screen and (max-width: 992px) {
   .work-section {
-    padding: 40px 0;
+    padding: 50px 0;
   }
-
   .work-stack-layout {
     flex-direction: column;
     align-items: flex-start;
-    gap: 32px;
+    gap: 40px;
   }
 
+  /* Cards: full width, explicit height via aspect-ratio so they don't collapse */
   .work-stack-cards {
     width: 100%;
-    max-width: 440px;
+    max-width: 540px;
+    min-height: 220px;
     margin: 0;
     aspect-ratio: 4 / 3;
   }
 
+  /* Info panel: full-width, clean vertical rhythm */
   .work-stack-info {
     width: 100%;
     align-items: flex-start;
-    gap: 10px;
+    gap: 20px;
   }
 
-  /* Eliminate dead space from inactive taller slides on responsive */
+  /* Counter stays compact */
+  .work-stack-counter {
+    margin-bottom: -4px;
+  }
+
+  /* Switch grid → block so only the active slide occupies space */
   .work-stack-text-container {
     position: relative;
     display: block;
@@ -450,18 +476,20 @@
     width: 100%;
     display: none;
     opacity: 0;
-    gap: 8px;
+    gap: 14px;
   }
 
   .work-stack-text-slide.is-active {
     display: flex;
+    flex-direction: column;
+    gap: 14px;
     opacity: 1;
-    position: relative;
     transform: none;
     visibility: visible;
     pointer-events: auto;
   }
 
+  /* Transition helpers — keep them layered during animation */
   .work-stack-text-slide.is-exiting-up,
   .work-stack-text-slide.is-exiting-down {
     display: flex;
@@ -469,16 +497,44 @@
     top: 0;
     left: 0;
     width: 100%;
+    z-index: 1;
   }
 
   .work-stack-text-slide.is-entering-up,
   .work-stack-text-slide.is-entering-down {
     display: flex;
     position: relative;
+    z-index: 2;
   }
 
-  .work-stack-link {
-    margin-top: 0;
+  .work-stack-title-wrap {
+    gap: 5px;
+    margin-bottom: 0;
+  }
+
+  .work-stack-title {
+    font-size: clamp(22px, 4vw, 30px);
+    line-height: 1.2;
+  }
+
+  .work-stack-subtitle {
+    font-size: 14px;
+  }
+
+  .work-stack-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .work-stack-tags {
+    gap: 8px;
+  }
+
+  .work-stack-cta {
+    margin-top: 4px;
+    font-size: 15px;
+    padding: 13px 28px;
+    min-height: 46px;
   }
 
   .work-stack-nav {
@@ -486,47 +542,79 @@
   }
 }
 
-@media only screen and (max-width: 550px) {
+@media only screen and (max-width: 640px) {
+  .work-section {
+    padding: 44px 0;
+  }
+
   .work-stack-layout {
-    gap: 24px;
-    align-items: flex-start;
+    gap: 32px;
   }
 
   .work-stack-cards {
-    width: calc(100% - 20px);
-    max-width: 440px;
-    margin: 0;
-    aspect-ratio: 3 / 2.4;
+    width: 100%;
+    max-width: 100%;
+    min-height: 180px;
+    aspect-ratio: 4 / 2.8;
   }
 
   .work-stack-info {
-    gap: 8px;
+    gap: 16px;
   }
 
-  .work-stack-text-slide {
-    gap: 6px;
+  .work-stack-text-slide.is-active {
+    gap: 12px;
   }
 
   .work-stack-title {
-    font-size: 20px;
+    font-size: clamp(20px, 5.5vw, 26px);
+    line-height: 1.22;
+  }
+
+  .work-stack-subtitle {
+    font-size: 13px;
   }
 
   .work-stack-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .work-stack-tags {
+    gap: 7px;
+  }
+
+  .work-tag-pill {
+    font-size: 12px;
+    padding: 5px 12px;
+    min-height: 28px;
+    gap: 5px;
+  }
+
+  .work-tag-icon {
+    font-size: 13px;
+  }
+
+  .work-stack-cta {
     font-size: 14px;
-    line-height: 1.55;
-  }
-
-  .work-stack-link {
-    margin-top: 0;
-  }
-
-  .work-stack-nav {
-    margin-top: 0;
+    padding: 11px 22px;
+    min-height: 42px;
+    margin-top: 2px;
   }
 
   .work-nav-btn {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     font-size: 15px;
+  }
+}
+
+@media only screen and (max-width: 400px) {
+  .work-stack-cards {
+    aspect-ratio: 4 / 3;
+  }
+
+  .work-stack-title {
+    font-size: 19px;
   }
 }
