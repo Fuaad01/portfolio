@@ -66,13 +66,6 @@ const Landing = () => {
             </span>
           </div> */}
 
-          {/* Top Eyebrow: — UX/UI & PRODUCT DESIGN — */}
-          <div className="hero-eyebrow">
-            <span className="hero-eyebrow-line" aria-hidden="true" />
-            <span className="hero-eyebrow-text">UX/UI &amp; PRODUCT DESIGNER</span>
-            <span className="hero-eyebrow-line" aria-hidden="true" />
-          </div>
-
           {/* Hero Headline Stage */}
           <div className="hero-headline-stage">
 

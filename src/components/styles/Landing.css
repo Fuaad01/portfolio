@@ -345,6 +345,120 @@
   cursor: default;
 }
 
+/* ── TechText partial-letter CAD dashed outline (always visible by default) ── */
+.tech-text-root {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.tech-text-plain {
+  display: inline-block;
+}
+
+.tech-text-letter {
+  position: relative;
+  display: inline-block;
+  cursor: default;
+  user-select: none;
+}
+
+.tech-text-letter.is-kicked {
+  transform: translate3d(0, -14%, 0) scale(1.03);
+}
+
+.tech-text-sizer {
+  display: inline-block;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* CAD Bounding Box around the dashed letter */
+.tech-text-bbox {
+  position: absolute;
+  inset: 4% 2%;
+  border: 1px solid rgba(15, 23, 42, 0.28);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Corner & mid-edge square handles */
+.tech-text-handle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  border: 1.2px solid #080808;
+  box-sizing: border-box;
+}
+
+.tech-handle-tl { top: -3px; left: -3px; }
+.tech-handle-tr { top: -3px; right: -3px; }
+.tech-handle-bl { bottom: -3px; left: -3px; }
+.tech-handle-br { bottom: -3px; right: -3px; }
+.tech-handle-ml { top: 50%; left: -2.5px; transform: translateY(-50%); width: 4px; height: 4px; }
+.tech-handle-mr { top: 50%; right: -2.5px; transform: translateY(-50%); width: 4px; height: 4px; }
+
+/* True SVG dashed glyph outline */
+.tech-text-svg {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tech-text-svg-glyph {
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100, "wght" 800;
+  fill: none;
+  stroke: #080808;
+  stroke-width: 1.8px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Blinking square specks around the letter */
+.tech-text-specks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+
+.tech-text-speck {
+  position: absolute;
+  background: rgba(15, 23, 42, 0.45);
+  border-radius: 0.5px;
+  animation: techSpeckBlink 1.2s ease-in-out infinite alternate;
+}
+
+.tech-text-speck.is-hollow {
+  background: transparent;
+  border: 1px solid rgba(15, 23, 42, 0.5);
+  box-sizing: border-box;
+}
+
+@keyframes techSpeckBlink {
+  0% {
+    opacity: 0.12;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+}
+
 /* Accent script word: Digital */
 .editorial-serif-italic-word {
   font-family: "Allura", cursive, sans-serif;

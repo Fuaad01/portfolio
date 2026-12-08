@@ -2,10 +2,10 @@ import "./styles/Career.css";
 import { FaBriefcase } from "react-icons/fa";
 import {
   FiLayout,
-  FiGrid,
+  FiUsers,
   FiFigma,
   FiSearch,
-  FiLayers,
+  FiColumns,
   FiPlay,
 } from "react-icons/fi";
 import SectionHeader from "./SectionHeader";
@@ -44,10 +44,10 @@ const experienceBullets: ExperienceBullet[] = [
 
 const skillTags = [
   { label: "UI Design", icon: FiLayout },
-  { label: "UX Design", icon: FiGrid },
+  { label: "UX Design", icon: FiUsers },
   { label: "Figma", icon: FiFigma },
   { label: "UX Research", icon: FiSearch },
-  { label: "Wireframing", icon: FiLayers },
+  { label: "Wireframing", icon: FiColumns },
   { label: "Prototyping", icon: FiPlay },
 ];
 

@@ -23,8 +23,8 @@ const Navbar = () => {
         window.scrollY ||
         document.documentElement.scrollTop ||
         0;
-
-      setScrolled(scrollPos > 30);
+      const next = scrollPos > 30;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
 
     window.addEventListener("scroll", updateScrolled, { passive: true });
@@ -32,8 +32,9 @@ const Navbar = () => {
     const smootherInstance = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1.2,
-      effects: true,
+      smooth: 0.85,
+      smoothTouch: false,
+      effects: false,
       autoResize: true,
       ignoreMobileResize: true,
     });
@@ -43,7 +44,8 @@ const Navbar = () => {
     const st = ScrollTrigger.create({
       start: "top top",
       onUpdate: (self) => {
-        setScrolled(self.scroll() > 30);
+        const next = self.scroll() > 30;
+        setScrolled((prev) => (prev === next ? prev : next));
       },
     });
 

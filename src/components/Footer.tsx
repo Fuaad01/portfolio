@@ -42,7 +42,7 @@ const Footer = () => {
         </div>
         <div className="footer-right">
           <button onClick={scrollToTop} className="back-to-top">
-            Back to top
+            Back to top ↑
           </button>
         </div>
       </div>

@@ -1,26 +1,33 @@
 import "./styles/About.css";
 import SectionHeader from "./SectionHeader";
 
-const toolkitRow1 = [
-  "Figma",
-  "User Research",
-  "User Flows",
-  "User Journey Mapping",
-  "Wireframing",
-  "Prototyping",
-  "Usability Testing",
-  "Information Architecture",
+type SkillStyle = "typo-bold" | "typo-syne" | "typo-serif";
+
+interface SkillItem {
+  label: string;
+  variant: SkillStyle;
+}
+
+const toolkitRow1: SkillItem[] = [
+  { label: "Figma", variant: "typo-bold" },
+  { label: "User Research", variant: "typo-serif" },
+  { label: "User Flows", variant: "typo-syne" },
+  { label: "User Journey Mapping", variant: "typo-bold" },
+  { label: "Wireframing", variant: "typo-serif" },
+  { label: "Prototyping", variant: "typo-syne" },
+  { label: "Usability Testing", variant: "typo-bold" },
+  { label: "Information Architecture", variant: "typo-serif" },
 ];
 
-const toolkitRow2 = [
-  "Responsive Design",
-  "Design Systems",
-  "Visual Hierarchy",
-  "Interaction Design",
-  "Design Thinking",
-  "Color Theory",
-  "Typography",
-  "UI Design",
+const toolkitRow2: SkillItem[] = [
+  { label: "Responsive Design", variant: "typo-syne" },
+  { label: "Design Systems", variant: "typo-serif" },
+  { label: "Visual Hierarchy", variant: "typo-bold" },
+  { label: "Interaction Design", variant: "typo-syne" },
+  { label: "Design Thinking", variant: "typo-serif" },
+  { label: "Color Theory", variant: "typo-bold" },
+  { label: "Typography", variant: "typo-syne" },
+  { label: "UI Design", variant: "typo-serif" },
 ];
 
 const doubleToolkitRow1 = [...toolkitRow1, ...toolkitRow1];
@@ -138,8 +145,11 @@ const About = () => {
                 <div className="toolkit-row">
                   <div className="toolkit-track track-left">
                     {doubleToolkitRow1.map((tool, idx) => (
-                      <span key={`r1-${idx}`} className="bento-pill toolkit-pill">
-                        {tool}
+                      <span
+                        key={`r1-${idx}`}
+                        className={`bento-pill toolkit-pill ${tool.variant}`}
+                      >
+                        {tool.label}
                       </span>
                     ))}
                   </div>
@@ -149,8 +159,11 @@ const About = () => {
                 <div className="toolkit-row">
                   <div className="toolkit-track track-right">
                     {doubleToolkitRow2.map((tool, idx) => (
-                      <span key={`r2-${idx}`} className="bento-pill toolkit-pill">
-                        {tool}
+                      <span
+                        key={`r2-${idx}`}
+                        className={`bento-pill toolkit-pill ${tool.variant}`}
+                      >
+                        {tool.label}
                       </span>
                     ))}
                   </div>

@@ -2,6 +2,10 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import {
   FiSearch,
+  FiGitBranch,
+  FiLayout,
+  FiPlay,
+  FiColumns,
   FiGrid,
   FiLayers,
   FiZap,
@@ -22,6 +26,10 @@ const allSlides = projects;
 // Icon map for tag pills
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   FiSearch,
+  FiGitBranch,
+  FiLayout,
+  FiPlay,
+  FiColumns,
   FiGrid,
   FiLayers,
   FiZap,

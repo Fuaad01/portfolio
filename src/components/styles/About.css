@@ -369,17 +369,17 @@
 .toolkit-track {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: max-content;
   will-change: transform;
 }
 
 .track-left {
-  animation: toolkitScrollLeft 20s linear infinite;
+  animation: toolkitScrollLeft 26s linear infinite;
 }
 
 .track-right {
-  animation: toolkitScrollRight 20s linear infinite;
+  animation: toolkitScrollRight 26s linear infinite;
 }
 
 @keyframes toolkitScrollLeft {
@@ -403,14 +403,12 @@
 }
 
 .toolkit-pill {
-  padding: 6px 14px;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.2;
-  min-height: 30px;
+  padding: 7px 16px;
+  min-height: 36px;
   background: #f8fafc;
   border: 1px solid rgba(15, 23, 42, 0.08);
-  color: #334155;
+  color: #0f172a;
+  line-height: 1.2;
   transition: all 0.2s ease;
 }
 
@@ -418,6 +416,35 @@
   background: var(--accentLight, rgba(31, 91, 255, 0.08));
   color: var(--accentColor, #1f5bff);
   border-color: var(--accentBorder, rgba(31, 91, 255, 0.25));
+}
+
+/* Style 1: Bold Uppercase Sans (Bricolage Grotesque) */
+.toolkit-pill.typo-bold {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100, "wght" 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* Style 2: Geometric Display Sans (Syne) */
+.toolkit-pill.typo-syne {
+  font-family: "Syne", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Style 3: Editorial Italic Serif (Playfair Display) */
+.toolkit-pill.typo-serif {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 /* ════════════════════ RESPONSIVE BREAKPOINTS ════════════════════ */

@@ -611,6 +611,14 @@
   animation: dsSegmentSlide 5s ease-in-out infinite alternate;
 }
 
+.wid-ds-segment-light {
+  animation: dsSegmentLightText 5s ease-in-out infinite alternate;
+}
+
+.wid-ds-segment-dark {
+  animation: dsSegmentDarkText 5s ease-in-out infinite alternate;
+}
+
 @keyframes dsSegmentSlide {
 
   0%,
@@ -621,6 +629,32 @@
   60%,
   100% {
     transform: translateX(60px);
+  }
+}
+
+@keyframes dsSegmentLightText {
+
+  0%,
+  42% {
+    fill: #ffffff;
+  }
+
+  58%,
+  100% {
+    fill: #475569;
+  }
+}
+
+@keyframes dsSegmentDarkText {
+
+  0%,
+  42% {
+    fill: #475569;
+  }
+
+  58%,
+  100% {
+    fill: #ffffff;
   }
 }
 

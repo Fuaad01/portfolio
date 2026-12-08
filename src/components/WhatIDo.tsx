@@ -968,6 +968,7 @@ const WhatIDo = () => {
                       fontSize="9.5"
                       fontFamily="system-ui, -apple-system, sans-serif"
                       fontWeight="600"
+                      className="wid-ds-segment-light"
                     >
                       Light
                     </text>
@@ -978,7 +979,8 @@ const WhatIDo = () => {
                       fill="#64748b"
                       fontSize="9.5"
                       fontFamily="system-ui, -apple-system, sans-serif"
-                      fontWeight="500"
+                      fontWeight="600"
+                      className="wid-ds-segment-dark"
                     >
                       Dark
                     </text>
